@@ -1,0 +1,14 @@
+iso_name="openos"
+iso_label="OPENOS_$(date +%Y%m)"
+iso_publisher="Open OS"
+iso_application="Open OS Gaming Live Environment"
+iso_version="$(date +%Y.%m.%d)"
+install_dir="arch"
+buildmodes=('iso')
+bootmodes=('bios.syslinux' 'uefi-ia32.grub' 'uefi-x64.grub' 'uefi-ia32.systemd-boot' 'uefi-x64.systemd-boot')
+arch=('x86_64')
+pacman_conf="pacman.conf"
+airootfs_image_type="squashfs"
+airootfs_image_tool_options=('-comp' 'zstd' '-Xcompression-level' '6')
+bootstrap_tarball_compression=('zstd' '-c' '-T0' '--long' '-19')
+file_permissions=()

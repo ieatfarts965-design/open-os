@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title description">
+  <title id="title">Open OS startup animation</title>
+  <desc id="description">The Open OS symbol breaks into four frame pieces, reassembles at the left, and reveals the wordmark.</desc>
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8dce1"/>
+      <stop offset="1" stop-color="#777e88"/>
+    </linearGradient>
+    <linearGradient id="progress" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f969f"/>
+      <stop offset="1" stop-color="#e1e4e8"/>
+    </linearGradient>
+    <filter id="light-logo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="-1 0 0 0 1 0 -1 0 0 1 0 0 -1 0 1 0 0 0 1 0"/>
+    </filter>
+    <clipPath id="wordmark-reveal" clipPathUnits="userSpaceOnUse">
+      <rect x="325" y="160" width="0" height="184">
+        <animate attributeName="width" values="0;0;410;410;0" keyTimes="0;0.38;0.54;0.9;1" dur="7.5s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <rect width="900" height="500" fill="#121419"/>
+  <circle cx="450" cy="250" r="205" fill="#1c2026" opacity="0.5">
+    <animate attributeName="opacity" values="0.35;0.55;0.35" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <g id="mark" transform="translate(334 154)">
+    <animateTransform attributeName="transform" type="translate" values="334 154;334 154;334 154;129 154;129 154;334 154" keyTimes="0;0.28;0.38;0.54;0.9;1" dur="7.5s" repeatCount="indefinite"/>
+    <g transform="translate(20 0)" fill="none" stroke="url(#frame)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M66 24H46Q24 24 24 46V66">
+        <animateTransform attributeName="transform" type="translate" values="0 0;-30 -30;-30 -30;0 0;0 0" keyTimes="0;0.12;0.23;0.35;1" dur="7.5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M126 24h20q22 0 22 22v20">
+        <animateTransform attributeName="transform" type="translate" values="0 0;30 -30;30 -30;0 0;0 0" keyTimes="0;0.12;0.23;0.35;1" dur="7.5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M168 126v20q0 22-22 22h-20">
+        <animateTransform attributeName="transform" type="translate" values="0 0;30 30;30 30;0 0;0 0" keyTimes="0;0.12;0.23;0.35;1" dur="7.5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M66 168H46q-22 0-22-22v-20">
+        <animateTransform attributeName="transform" type="translate" values="0 0;-30 30;-30 30;0 0;0 0" keyTimes="0;0.12;0.23;0.35;1" dur="7.5s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <g transform="translate(20 0)" fill="#d2d6dc">
+      <rect x="61" y="106" width="17" height="40" rx="4"/>
+      <rect x="88" y="86" width="17" height="60" rx="4"/>
+      <rect x="115" y="66" width="17" height="80" rx="4"/>
+    </g>
+  </g>
+
+  <g id="wordmark" clip-path="url(#wordmark-reveal)" transform="translate(35 0)">
+    <animateTransform attributeName="transform" type="translate" values="35 0;35 0;0 0;0 0;35 0" keyTimes="0;0.38;0.54;0.9;1" dur="7.5s" repeatCount="indefinite"/>
+    <image href="open-os-logo.svg" x="130" y="160" width="635.4" height="184.2" filter="url(#light-logo)"/>
+  </g>
+
+  <text x="450" y="386" fill="#a2a7af" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="3" text-anchor="middle" opacity="0">
+    STARTING OPEN OS
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.4;0.55;0.9;1" dur="7.5s" repeatCount="indefinite"/>
+  </text>
+  <rect x="320" y="407" width="260" height="3" rx="1.5" fill="#353a42"/>
+  <rect x="320" y="407" width="0" height="3" rx="1.5" fill="url(#progress)">
+    <animate attributeName="width" values="0;92;188;260;0" keyTimes="0;0.25;0.55;0.82;1" dur="3.1s" repeatCount="indefinite"/>
+  </rect>
+</svg>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open OS default wallpaper</title>
+    <style>
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        background: #0d0f12;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .scene {
+        position: relative;
+        width: min(100vw, 177.7778vh);
+        aspect-ratio: 16 / 9;
+      }
+
+      object {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      @font-face {
+        font-family: Anurati;
+        src: local("Anurati"), url("anurati-regular.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      .clock {
+        position: absolute;
+        top: 8%;
+        right: 7.3%;
+        width: 28%;
+        color: #d8dce1;
+        font-family: Anurati, sans-serif;
+        text-align: center;
+        text-shadow: 0 2px 12px rgb(0 0 0 / 45%);
+      }
+
+      .time {
+        font-size: clamp(20px, 1.25vw, 24px);
+        letter-spacing: 0.04em;
+        line-height: 1.15;
+        text-transform: uppercase;
+      }
+
+      .day,
+      .date {
+        color: #aeb4bd;
+        font-size: clamp(11px, 0.65vw, 12px);
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        line-height: 1.7;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="scene">
+      <object data="open-os-wallpaper.svg" type="image/svg+xml" aria-label="Open OS default wallpaper"></object>
+      <div class="clock" aria-label="Current time and date">
+        <div class="time" id="time"></div>
+        <div class="day" id="day"></div>
+        <div class="date" id="date"></div>
+      </div>
+    </main>
+    <script>
+      const timeElement = document.getElementById("time");
+      const dayElement = document.getElementById("day");
+      const dateElement = document.getElementById("date");
+      const timeFormat = new Intl.DateTimeFormat(undefined, {
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      });
+      const dayFormat = new Intl.DateTimeFormat(undefined, { weekday: "long" });
+      const dateFormat = new Intl.DateTimeFormat(undefined, {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      });
+
+      function updateClock() {
+        const now = new Date();
+        timeElement.textContent = timeFormat.format(now);
+        dayElement.textContent = dayFormat.format(now);
+        const parts = dateFormat.formatToParts(now);
+        const day = parts.find((part) => part.type === "day").value;
+        const month = parts.find((part) => part.type === "month").value;
+        const year = parts.find((part) => part.type === "year").value;
+        dateElement.textContent = `${day} ${month} ${year}`;
+      }
+
+      updateClock();
+      window.setInterval(updateClock, 1000);
+    </script>
+  </body>
+</html>

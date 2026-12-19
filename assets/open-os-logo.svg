@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 200" role="img" aria-labelledby="title description">
+  <title id="title">Open OS</title>
+  <desc id="description">A grayscale open frame surrounding ascending performance bars, followed by the Open OS wordmark.</desc>
+  <defs>
+    <linearGradient id="graphite" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cbd0d6"/>
+      <stop offset="1" stop-color="#646b75"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @font-face {
+      font-family: Anurati;
+      src: local("Anurati"), url("anurati-regular.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+    }
+  </style>
+  <g transform="translate(20 0)" fill="none" stroke="url(#graphite)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M66 24H46Q24 24 24 46V66"/>
+    <path d="M126 24h20q22 0 22 22v20"/>
+    <path d="M168 126v20q0 22-22 22h-20"/>
+    <path d="M66 168H46q-22 0-22-22v-20"/>
+  </g>
+  <g transform="translate(20 0)" fill="#30343a">
+    <rect x="61" y="106" width="17" height="40" rx="4"/>
+    <rect x="88" y="86" width="17" height="60" rx="4"/>
+    <rect x="115" y="66" width="17" height="80" rx="4"/>
+  </g>
+  <text x="220" y="130" fill="#30343a" font-family="Anurati, DejaVu Sans, sans-serif" font-size="58" font-weight="400" letter-spacing="9">OPEN OS</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+  <title id="title">Open OS default wallpaper</title>
+  <desc id="description">A dark grayscale gaming desktop background featuring the Open OS logo and subtle performance-inspired geometry.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0f12"/>
+      <stop offset="0.55" stop-color="#171a1f"/>
+      <stop offset="1" stop-color="#0d0f12"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#353a42" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#171a1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8c939d" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#8c939d" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#8c939d" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="light-logo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="-1 0 0 0 1 0 -1 0 0 1 0 0 -1 0 1 0 0 0 1 0"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#background)"/>
+  <ellipse cx="1040" cy="500" rx="760" ry="520" fill="url(#halo)"/>
+
+  <g fill="none" stroke="#424750" stroke-width="2" opacity="0.23">
+    <path d="M0 845 480 530 975 845 1455 530 1920 835"/>
+    <path d="M0 925 480 610 975 925 1455 610 1920 915"/>
+    <path d="M0 1005 480 690 975 1005 1455 690 1920 995"/>
+    <path d="M120 1080 600 485M360 1080 760 485M600 1080 920 485M840 1080 1080 485M1080 1080 1240 485M1320 1080 1400 485M1560 1080 1560 485M1800 1080 1720 485"/>
+  </g>
+
+  <g fill="none" stroke="#666d77" opacity="0.22">
+    <circle cx="1420" cy="520" r="420" stroke-width="2"/>
+    <circle cx="1420" cy="520" r="350" stroke-width="1"/>
+    <path d="M1130 230h-84q-36 0-36 36v84M1710 230h84q36 0 36 36v84M1794 770v84q0 36-36 36h-84M1010 770v84q0 36 36 36h84" stroke-width="3"/>
+  </g>
+
+  <g fill="#aeb4bd" opacity="0.2">
+    <rect x="1530" y="730" width="18" height="90" rx="4"/>
+    <rect x="1566" y="680" width="18" height="140" rx="4"/>
+    <rect x="1602" y="620" width="18" height="200" rx="4"/>
+  </g>
+
+  <image href="open-os-logo.svg" x="500" y="405" width="920" height="267" filter="url(#light-logo)"/>
+  <rect x="570" y="739" width="780" height="2" rx="1" fill="url(#edge)"/>
+  <text x="960" y="779" fill="#828994" font-family="Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="7" text-anchor="middle">GAMING SYSTEM</text>
+</svg>

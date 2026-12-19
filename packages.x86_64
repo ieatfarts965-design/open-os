@@ -1,0 +1,35 @@
+# Installer and lightweight desktop
+archinstall
+flatpak
+networkmanager
+xfce4
+conky
+ttf-dejavu
+lightdm
+lightdm-gtk-greeter
+xorg-server
+xorg-xwayland
+
+# Audio and controller support
+bluez
+bluez-utils
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+
+# Steam/Proton gaming and performance tools
+mesa
+lib32-mesa
+vulkan-radeon
+lib32-vulkan-radeon
+vulkan-intel
+lib32-vulkan-intel
+vulkan-icd-loader
+lib32-vulkan-icd-loader
+steam
+gamescope
+gamemode
+lib32-gamemode
+mangohud
+lib32-mangohud

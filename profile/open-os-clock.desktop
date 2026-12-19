@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Open OS Clock
+Comment=Display the 24-hour clock, weekday, and date on the desktop
+Exec=conky --daemonize --config=/etc/conky/open-os-clock.conf
+OnlyShowIn=XFCE;
+Terminal=false
+StartupNotify=false
