@@ -20,6 +20,9 @@ cd open-os
 sudo bash scripts/install-open-os.sh
 ```
 
+The repository contains the build configuration, not a prebuilt ISO. Build one
+using the steps below before installing Open OS.
+
 That installs the Open OS desktop and gaming packages, enables networking,
 Bluetooth, and the login manager, then installs the requested desktop apps.
 It enables multilib for Steam/32-bit libraries and performs a full Arch
@@ -51,7 +54,7 @@ ISO; 20 GB free and 8 GB RAM are reasonable starting points. The resulting ISO
 will be in `out/`.
 
 ```sh
-sudo pacman -S --needed archiso git
+sudo pacman -S --needed archiso git zip unzip
 git clone https://github.com/ieatfarts965-design/open-os.git
 cd open-os
 sudo bash scripts/build-iso.sh
@@ -65,9 +68,27 @@ OS profile, enables the multilib repository, and adds the packages in
 sudo env OUTPUT_DIR=/path/to/output WORK_DIR=/path/to/work bash scripts/build-iso.sh
 ```
 
-Write the resulting ISO to a USB drive with a tool such as `dd` or
-[Ventoy](https://www.ventoy.net/), then boot it on a test machine. Writing an
-image erases the selected drive; verify its device carefully.
+To package the ISO in a ZIP for sharing, run:
+
+```sh
+cd out
+zip -0 -j ../Open-OS.zip ./*.iso
+unzip -l ../Open-OS.zip
+```
+
+The ISO is already compressed, so ZIP's store mode (`-0`) keeps packaging quick
+and does not meaningfully increase the file size. Do not commit the ISO or ZIP
+to the source repository; publish it as a release download or use a file host
+that supports its size. GitHub release assets have a 2 GB per-file limit, so a
+larger ZIP must be split or hosted elsewhere.
+
+To install from a ZIP, extract the `.iso` first, write that ISO to a USB drive
+with a tool such as [Rufus](https://rufus.ie/), [Etcher](https://etcher.balena.io/),
+or [Ventoy](https://www.ventoy.net/), and boot the USB on a test machine.
+Writing an image erases the selected drive; verify it carefully. The image
+starts the Arch live environment; it is not an unattended installer. Use
+`archinstall` from the live session to install Arch, then follow the setup
+steps above to configure Open OS.
 
 The current self-contained live ISO is expected to be several gigabytes. A
 rough 3–5 GB compressed-size estimate is **not measured**; the image has not
