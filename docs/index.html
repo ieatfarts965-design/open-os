@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Open OS is a lean, Arch Linux gaming desktop project for x86_64 PCs."
+    >
+    <meta name="theme-color" content="#111318">
+    <title>Open OS — A lean Linux gaming desktop</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, "Segoe UI", sans-serif;
+        color: #eef0f3;
+        background: #111318;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --muted: #a7adb7;
+        --line: #30343c;
+        --accent: #cbd0d6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 75% 4%, rgb(120 130 145 / 16%), transparent 34rem),
+          #111318;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 84px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand img {
+        display: block;
+        width: 184px;
+        height: auto;
+      }
+
+      .nav-link {
+        color: var(--muted);
+        font-size: 14px;
+        text-decoration: none;
+      }
+
+      .nav-link:hover,
+      .text-link:hover {
+        color: #fff;
+      }
+
+      .hero {
+        padding: 104px 0 82px;
+        max-width: 760px;
+      }
+
+      .eyebrow {
+        color: #c0c6ce;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 22px 0;
+        font-size: clamp(42px, 8vw, 82px);
+        font-weight: 600;
+        letter-spacing: -0.065em;
+        line-height: 0.99;
+      }
+
+      h1 span {
+        color: #aeb4bd;
+      }
+
+      .intro {
+        max-width: 660px;
+        color: #c1c6ce;
+        font-size: clamp(17px, 2vw, 20px);
+        line-height: 1.7;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 18px;
+        border: 1px solid #616873;
+        border-radius: 6px;
+        color: #f5f6f7;
+        font-size: 14px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .button.primary {
+        border-color: #e2e5e9;
+        background: #e2e5e9;
+        color: #16191e;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .availability {
+        display: flex;
+        gap: 12px;
+        margin-top: 44px;
+        padding: 17px 18px;
+        border: 1px solid #5b4b32;
+        border-radius: 6px;
+        background: rgb(97 75 39 / 14%);
+        color: #e2d4b8;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .availability strong {
+        color: #f0dfbd;
+      }
+
+      section {
+        padding: 64px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      h2 {
+        margin: 0 0 14px;
+        font-size: clamp(28px, 4vw, 42px);
+        font-weight: 550;
+        letter-spacing: -0.045em;
+      }
+
+      .section-intro {
+        max-width: 690px;
+        margin: 0 0 30px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        min-height: 150px;
+        padding: 21px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgb(255 255 255 / 2%);
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+
+      .card p,
+      .fine-print {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+        margin-top: 34px;
+      }
+
+      .step-number {
+        color: #818995;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .step h3 {
+        margin: 10px 0;
+        font-size: 18px;
+      }
+
+      .step p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      pre {
+        overflow-x: auto;
+        margin: 20px 0;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: #0c0e12;
+        color: #e0e4e9;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      code {
+        font-family: Consolas, "SFMono-Regular", monospace;
+      }
+
+      .text-link {
+        color: #d7dbe0;
+        text-underline-offset: 3px;
+      }
+
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 26px 0 36px;
+        border-top: 1px solid var(--line);
+        color: #89909b;
+        font-size: 13px;
+      }
+
+      @media (max-width: 720px) {
+        .hero {
+          padding: 76px 0 60px;
+        }
+
+        .grid,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
+          min-height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell">
+      <a class="brand" href="./" aria-label="Open OS home">
+        <img src="../assets/open-os-logo.svg" alt="Open OS">
+      </a>
+      <a class="nav-link" href="https://github.com/ieatfarts965-design/open-os">
+        Source on GitHub
+      </a>
+    </header>
+
+    <main class="shell">
+      <div class="hero">
+        <div class="eyebrow">Arch Linux · x86_64 · Gaming desktop</div>
+        <h1>Keep the system lean.<br><span>Keep the games close.</span></h1>
+        <p class="intro">
+          Open OS is a lightweight Linux gaming desktop project built on Arch.
+          It brings together XFCE, Steam and Proton, Vulkan drivers, and a
+          focused set of performance tools.
+        </p>
+        <div class="actions">
+          <a
+            class="button primary"
+            href="https://github.com/ieatfarts965-design/open-os#build-the-iso"
+          >
+            Build the ISO
+          </a>
+          <a
+            class="button"
+            href="https://github.com/ieatfarts965-design/open-os"
+          >
+            Browse the source
+          </a>
+        </div>
+        <div class="availability" role="status">
+          <span aria-hidden="true">●</span>
+          <div>
+            <strong>No prebuilt ISO is published yet.</strong>
+            Build it on an x86_64 Arch Linux machine using the instructions in
+            the repository. This project is an early foundation, not a
+            turnkey installer.
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="features-title">
+        <h2 id="features-title">A focused gaming setup</h2>
+        <p class="section-intro">
+          The goal is a practical desktop and gaming foundation without
+          pretending every game or graphics card works out of the box.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h3>Steam and Proton</h3>
+            <p>Steam, multilib support, and common Proton gaming components.</p>
+          </article>
+          <article class="card">
+            <h3>Graphics and performance</h3>
+            <p>Mesa and Vulkan drivers for AMD/Intel, plus GameMode, Gamescope, and MangoHud.</p>
+          </article>
+          <article class="card">
+            <h3>XFCE desktop</h3>
+            <p>A lightweight desktop with an Open OS wallpaper, login branding, and clock.</p>
+          </article>
+          <article class="card">
+            <h3>Everyday apps</h3>
+            <p>Firefox, Spotify, and Discord are installed from Flathub by the setup script.</p>
+          </article>
+          <article class="card">
+            <h3>Game launchers</h3>
+            <p>Heroic provides a community client for Epic's store; it is not Epic's official launcher.</p>
+          </article>
+          <article class="card">
+            <h3>Linux game compatibility</h3>
+            <p>Roblox options are community projects and may stop working after upstream updates.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="install-title">
+        <h2 id="install-title">Build and install</h2>
+        <p class="section-intro">
+          The project currently provides source and a reproducible build
+          script, not a ready-made download. Build on an x86_64 Arch Linux
+          machine with internet access, root privileges, and roughly 20 GB of
+          free space.
+        </p>
+        <pre><code>sudo pacman -S --needed archiso git zip unzip
+git clone https://github.com/ieatfarts965-design/open-os.git
+cd open-os
+sudo bash scripts/build-iso.sh</code></pre>
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">01</div>
+            <h3>Build the image</h3>
+            <p>The script assembles the Archiso profile and writes the ISO to <code>out/</code>.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">02</div>
+            <h3>Write a USB</h3>
+            <p>Extract the ISO from its ZIP if packaged, then flash it with Rufus, Etcher, or Ventoy. This erases the selected USB drive.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">03</div>
+            <h3>Install Arch, then Open OS</h3>
+            <p>The ISO boots the Arch live environment. Use <code>archinstall</code>, then run <code>scripts/install-open-os.sh</code> on the installed system.</p>
+          </article>
+        </div>
+        <p class="fine-print">
+          AMD and Intel graphics are the primary targets. NVIDIA proprietary
+          drivers are not included. Open OS cannot guarantee FPS gains, and
+          results depend on hardware, drivers, thermals, and game settings.
+          Review the full
+          <a
+            class="text-link"
+            href="https://github.com/ieatfarts965-design/open-os#hardware-and-software"
+          >
+            hardware and software notes
+          </a>
+          before installing.
+        </p>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <span>Open OS · An Arch Linux gaming desktop project</span>
+      <a class="text-link" href="https://github.com/ieatfarts965-design/open-os">
+        GitHub repository
+      </a>
+    </footer>
+  </body>
+</html>

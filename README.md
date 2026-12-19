@@ -1,5 +1,7 @@
 # Open OS
 
+**Project site:** <https://ieatfarts965-design.github.io/open-os/>
+
 Open OS is a lean, gaming-oriented Arch Linux live image. It uses
 [archiso](https://gitlab.archlinux.org/archlinux/archiso) and Arch's rolling
 packages rather than maintaining a custom kernel or distribution. The target
