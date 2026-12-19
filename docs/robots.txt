@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ieatfarts965-design.github.io/open-os/sitemap.xml
+Sitemap: https://openosdude.github.io/open-os/sitemap.xml

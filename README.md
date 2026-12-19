@@ -1,6 +1,6 @@
 # Open OS
 
-**Project site:** <https://ieatfarts965-design.github.io/open-os/>
+**Project site:** <https://openosdude.github.io/open-os/>
 
 Open OS is a lean, gaming-oriented Arch Linux live image. It uses
 [archiso](https://gitlab.archlinux.org/archlinux/archiso) and Arch's rolling
@@ -17,7 +17,7 @@ installed system, clone this repository and run:
 
 ```sh
 sudo pacman -S --needed git
-git clone https://github.com/ieatfarts965-design/open-os.git
+git clone https://github.com/openosdude/open-os.git
 cd open-os
 sudo bash scripts/install-open-os.sh
 ```
@@ -57,7 +57,7 @@ will be in `out/`.
 
 ```sh
 sudo pacman -S --needed archiso git zip unzip
-git clone https://github.com/ieatfarts965-design/open-os.git
+git clone https://github.com/openosdude/open-os.git
 cd open-os
 sudo bash scripts/build-iso.sh
 ```
