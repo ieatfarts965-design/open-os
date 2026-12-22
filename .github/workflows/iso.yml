@@ -1,0 +1,158 @@
+name: Build and publish Open OS ISO
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/iso.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: open-os-iso
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Free build space on disposable runner
+        shell: bash
+        run: |
+          set -eu
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache /usr/local/share/boost
+          df -h
+
+      - name: Build with official Arch Linux tools
+        id: build
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p "$RUNNER_TEMP/open-os-build" "$GITHUB_WORKSPACE/out"
+          docker pull docker.io/library/archlinux:latest
+          docker run --rm --privileged \
+            -v "$GITHUB_WORKSPACE:/src:ro" \
+            -v "$RUNNER_TEMP/open-os-build:/build" \
+            -v "$GITHUB_WORKSPACE/out:/out" \
+            docker.io/library/archlinux:latest bash -euxo pipefail -c '
+              printf "%s\n" "Server = https://geo.mirror.pkgbuild.com/\$repo/os/\$arch" >/etc/pacman.d/mirrorlist
+              pacman -Syu --noconfirm --needed archlinux-keyring archiso grub dosfstools mtools
+              cp -a /src/. /build/source/
+              rm -rf /build/source/.git /build/source/out
+              # Never copy a personal font into redistributed media.
+              rm -f /build/source/assets/anurati-regular.ttf /build/source/assets/anurati-regular.otf
+              cd /build/source
+              # Keep the installed Archiso version's working boot modes and
+              # mandatory file permissions; override only Open OS identity.
+              cp /usr/share/archiso/configs/releng/profiledef.sh profile/profiledef.sh
+              cat >>profile/profiledef.sh <<EOF
+          iso_name="openos"
+          iso_label="OPENOS_$(date +%Y%m)"
+          iso_publisher="Open OS"
+          iso_application="Open OS Gaming Live Environment"
+          iso_version="$(date +%Y.%m.%d)"
+          EOF
+              bash -n scripts/build-iso.sh
+              OUTPUT_DIR=/out WORK_DIR=/build/archiso-work bash scripts/build-iso.sh
+              chmod -R a+rX /out
+            '
+          sudo chown -R "$(id -u):$(id -g)" out
+          shopt -s nullglob
+          isos=(out/*.iso)
+          test "${#isos[@]}" -eq 1
+          mv -- "${isos[0]}" out/open-os-x86_64.iso
+          ls -lh out/open-os-x86_64.iso
+
+      - name: Verify ISO9660 and boot metadata
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xorriso
+          iso=out/open-os-x86_64.iso
+          test -s "$iso"
+          xorriso -indev "$iso" -report_el_torito plain 2>&1 | tee "$RUNNER_TEMP/boot-report.txt"
+          grep -Eiq 'El Torito boot img.*BIOS' "$RUNNER_TEMP/boot-report.txt"
+          grep -Eiq 'El Torito boot img.*UEFI' "$RUNNER_TEMP/boot-report.txt"
+          xorriso -indev "$iso" -find /arch -name airootfs.sfs -exec lsdl 2>&1 | tee "$RUNNER_TEMP/rootfs-report.txt"
+          grep -q 'airootfs.sfs' "$RUNNER_TEMP/rootfs-report.txt"
+          (cd out && sha256sum open-os-x86_64.iso > SHA256SUMS)
+          cat out/SHA256SUMS
+          echo "Verified ISO9660, BIOS and UEFI boot entries, and compressed root filesystem." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Prepare release files
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p release-assets
+          cp out/SHA256SUMS release-assets/
+          cp "$RUNNER_TEMP/boot-report.txt" release-assets/BOOT-REPORT.txt
+          size="$(stat -c %s out/open-os-x86_64.iso)"
+          printf '# Open OS development preview\n\n' > release-notes.md
+          printf 'Built from commit `%s`. The ISO is %s bytes.\n\n' "$GITHUB_SHA" "$size" >> release-notes.md
+          if (( size < 2147483648 )); then
+            ln out/open-os-x86_64.iso release-assets/open-os-x86_64.iso
+            printf 'Download **open-os-x86_64.iso**. Verify its checksum against SHA256SUMS.\n\n' >> release-notes.md
+          else
+            split -b 1900M -d -a 3 out/open-os-x86_64.iso release-assets/open-os-x86_64.iso.part-
+            (cd release-assets && sha256sum open-os-x86_64.iso.part-* > PART-SHA256SUMS)
+            printf 'GitHub limits each release asset to under 2 GiB. Download **every** numbered ISO part and combine them into the original ISO. The complete ISO is also available (zipped) under the build workflow artifact.\n\n' >> release-notes.md
+            cat >> release-notes.md <<'EOF'
+          Linux / macOS, in the download folder:
+          ```sh
+          cat open-os-x86_64.iso.part-* > open-os-x86_64.iso
+          sha256sum -c SHA256SUMS  # Linux
+          ```
+          Windows PowerShell, in the download folder:
+          ```powershell
+          $out = [IO.File]::OpenWrite((Join-Path $PWD 'open-os-x86_64.iso'))
+          $out.SetLength(0)
+          try {
+            Get-ChildItem 'open-os-x86_64.iso.part-*' | Sort-Object Name | ForEach-Object {
+              $part = [IO.File]::OpenRead($_.FullName)
+              try { $part.CopyTo($out) } finally { $part.Dispose() }
+            }
+          } finally { $out.Dispose() }
+          Get-FileHash open-os-x86_64.iso -Algorithm SHA256
+          ```
+          Compare the resulting hash with SHA256SUMS before writing the ISO.
+          EOF
+          fi
+          cat >> release-notes.md <<'EOF'
+
+          This is an early x86_64 Arch Linux live environment with the Open OS gaming package stack and theme assets, not an unattended installer. Follow the repository's installation guide. Boot structure was checked for BIOS and UEFI; actual hardware boot and installation are not certified. Test in a virtual machine first. Writing a USB erases the selected USB drive; installing to disk can erase data. NVIDIA proprietary drivers and the optional Anurati font are not bundled.
+          EOF
+
+      - name: Publish complete ISO as Actions artifact
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: Open-OS-x86_64-ISO
+          path: |
+            out/open-os-x86_64.iso
+            out/SHA256SUMS
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Publish immutable GitHub preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          tag="preview-${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" --target "$GITHUB_SHA" --draft --prerelease \
+            --title "Open OS Preview ${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}" --notes-file release-notes.md
+          gh release upload "$tag" release-assets/*
+          gh release edit "$tag" --draft=false
+          gh release view "$tag" --json url,assets,isDraft,isPrerelease
+          echo "Download: https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
