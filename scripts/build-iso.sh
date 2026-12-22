@@ -22,7 +22,11 @@ profile_dir="$(mktemp -d "${TMPDIR:-/tmp}/open-os-profile.XXXXXX")"
 trap 'rm -rf -- "$profile_dir"' EXIT
 
 cp -a -- "$releng_profile/." "$profile_dir/"
-cp -- "$repo_root/profile/profiledef.sh" "$profile_dir/profiledef.sh"
+# Archiso's releng boot modes and required file permissions evolve with Arch.
+# Preserve the installed upstream profile; override only Open OS's identity.
+printf '\n' >> "$profile_dir/profiledef.sh"
+grep -E '^iso_(name|label|publisher|application|version)=' \
+    "$repo_root/profile/profiledef.sh" >> "$profile_dir/profiledef.sh"
 install -D -m 0644 -- "$repo_root/assets/open-os-logo.svg" \
     "$profile_dir/airootfs/usr/share/pixmaps/open-os-logo.svg"
 install -D -m 0644 -- "$repo_root/assets/open-os-logo.svg" \
